@@ -38,7 +38,8 @@ data class PermissionState(val location: Boolean, val background: Boolean, val n
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     var screen by mutableStateOf<Screen>(Screen.Home)
-    var tab by mutableIntStateOf(0)
+    /** 0 = Reminders, 1 = Trip, 2 = Places. The app opens on Trip. */
+    var tab by mutableIntStateOf(1)
     var draft by mutableStateOf<Draft?>(null)
     var tripPlaceId by mutableStateOf<String?>(null)
 
